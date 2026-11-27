@@ -7,3 +7,8 @@
 }
 .hero h1 { letter-spacing: normal; }
 .brand b, #jogo h3 { font-family: "Segoe UI", Arial, sans-serif; }
+
+p {
+  font-family: "Grenze Gotisch", Georgia, serif;
+  font-weight: 300;
+}
