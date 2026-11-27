@@ -12,3 +12,10 @@ p {
   font-family: "Grenze Gotisch", Georgia, serif;
   font-weight: 300;
 }
+
+.fotos-evento { display: grid; grid-template-columns: 2.9fr 1fr; gap: 1rem; align-items: center; }
+.fotos-evento img { width: 100%; height: auto; display: block; border-radius: 12px; }
+@media (max-width: 700px) {
+  .fotos-evento { grid-template-columns: 1fr; }
+  .fotos-evento img { max-height: 75vh; object-fit: contain; }
+}
