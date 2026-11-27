@@ -174,3 +174,21 @@ function queueDepth() {
 window.addEventListener("scroll", queueDepth, {passive:true});
 reducedMotion.addEventListener("change", queueDepth);
 queueDepth();
+
+const themeButton = byId("tema");
+const systemTheme = matchMedia("(prefers-color-scheme: dark)");
+let chosenTheme;
+try { chosenTheme = localStorage.getItem("tema-feira"); } catch {}
+function applyTheme() {
+  const dark = chosenTheme === "dark" || (chosenTheme !== "light" && systemTheme.matches);
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  themeButton.setAttribute("aria-pressed", String(dark));
+  themeButton.textContent = dark ? "☾ Tema escuro" : "☀ Tema claro";
+}
+themeButton.onclick = () => {
+  chosenTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  try { localStorage.setItem("tema-feira", chosenTheme); } catch {}
+  applyTheme();
+};
+systemTheme.addEventListener("change", applyTheme);
+applyTheme();
