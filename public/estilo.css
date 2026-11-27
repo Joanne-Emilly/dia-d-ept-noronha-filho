@@ -69,3 +69,8 @@ details, aside, .panel { background: var(--card); border-color: var(--line); }
 .code,.cursor { background:var(--tint); }
 .light { border-color:var(--accent); }
 #tema { background:var(--card); color:var(--ink); border-color:var(--line); padding:8px 12px; }
+
+header, header .brand, header .brand b, header nav a, header button {
+  font-family: "Montserrat", Arial, sans-serif;
+  font-weight: 900;
+}
