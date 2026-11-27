@@ -52,7 +52,7 @@ details, aside, .panel { background: #1b3540; border-color: #405760; }
 }
 
 #professora { display: grid; grid-template-columns: minmax(150px, 225px) minmax(0, 1fr); gap: clamp(20px, 5vw, 64px); align-items: center; }
-#professora img { width: 100%; height: auto; border-radius: 16px; }
+#professora img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: center 34%; border-radius: 100%; }
 #professora p { max-width: 62ch; font-size: 1.2rem; }
 #professora a { color: #baf482; font-weight: 700; }
 @media (max-width: 600px) {
