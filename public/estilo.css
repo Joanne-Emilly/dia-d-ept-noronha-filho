@@ -50,3 +50,12 @@ details, aside, .panel { background: #1b3540; border-color: #405760; }
 @media (prefers-reduced-motion: reduce) {
   .hero::before, .hero .poster { transform:none; }
 }
+
+#professora { display: grid; grid-template-columns: minmax(150px, 225px) minmax(0, 1fr); gap: clamp(20px, 5vw, 64px); align-items: center; }
+#professora img { width: 100%; height: auto; border-radius: 16px; }
+#professora p { max-width: 62ch; font-size: 1.2rem; }
+#professora a { color: #baf482; font-weight: 700; }
+@media (max-width: 600px) {
+  #professora { grid-template-columns: 1fr; }
+  #professora img { width: min(48vw, 190px); }
+}
