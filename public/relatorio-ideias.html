@@ -1,0 +1,13 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Ideias da feira</title><link rel="stylesheet" href="estilo.css"><main class="wrap"><h1>Ideias da feira</h1><p>Baixe as respostas recebidas até agora em formato CSV para abrir no Excel ou no Google Planilhas.</p><button id="baixar">Baixar planilha atualizada</button><p role="status" id="estado"></p></main><script>
+const chave = location.hash.slice(1);
+document.querySelector("button").onclick = async function() {
+ this.disabled=true;
+ try {
+ const r=await fetch("/api/ideias",{headers:{Authorization:"Bearer "+chave}});
+ if(!r.ok) throw Error();
+ const a=document.createElement("a"); a.href=URL.createObjectURL(await r.blob()); a.download="ideias-da-feira.csv"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+ document.getElementById("estado").textContent="Download iniciado.";
+ } catch {document.getElementById("estado").textContent="Não foi possível baixar. Abra o link completo enviado à professora e tente novamente.";}
+ finally {this.disabled=false;}
+};
+</script></html>
