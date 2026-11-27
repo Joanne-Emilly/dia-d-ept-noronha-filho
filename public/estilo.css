@@ -74,3 +74,13 @@ header, header .brand, header .brand b, header nav a, header button {
   font-family: "Montserrat", Arial, sans-serif;
   font-weight: 900;
 }
+
+body { isolation:isolate; }
+body::before {
+  content:""; position:fixed; inset:-6vh 0; z-index:-1; pointer-events:none;
+  background:linear-gradient(color-mix(in srgb,var(--page) 87%,transparent),color-mix(in srgb,var(--page) 89%,transparent)),url("imagens/fundo-tecnologia.webp") center / cover no-repeat;
+  transform:translateY(var(--page-depth,0px));
+}
+.hero { background:transparent; }
+.hero::before { background:color-mix(in srgb,var(--tint) 38%,transparent); }
+@media (prefers-reduced-motion:reduce) { body::before { transform:none; } }

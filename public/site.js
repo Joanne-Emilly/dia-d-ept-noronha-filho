@@ -162,12 +162,15 @@ const hero = document.querySelector(".hero");
 let framePending = false;
 function updateDepth() {
   framePending = false;
+  const scrollRange = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  const progress = Math.min(1, Math.max(0, window.scrollY / scrollRange));
+  document.body.style.setProperty("--page-depth", ((progress - 0.5) * window.innerHeight * 0.10) + "px");
   const offset = Math.min(window.scrollY, hero.offsetHeight);
   hero.style.setProperty("--depth", Math.min(100, offset * 0.19) + "px");
   hero.style.setProperty("--float", Math.min(45, offset * 0.09) + "px");
 }
 function queueDepth() {
-  if (framePending || reducedMotion.matches || window.scrollY > hero.offsetTop + hero.offsetHeight) return;
+  if (framePending || reducedMotion.matches) return;
   framePending = true;
   requestAnimationFrame(updateDepth);
 }
