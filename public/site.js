@@ -119,3 +119,58 @@ function result() {
   element("button","Iniciar nova partida",game).onclick = start;
 }
 byId("iniciar").onclick = start;
+
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+function setupShelf(track) {
+  const heading = track.previousElementSibling;
+  heading.id = track.id + "-titulo";
+  track.classList.add("shelf");
+  track.setAttribute("role", "region");
+  track.setAttribute("aria-labelledby", heading.id);
+  track.tabIndex = 0;
+  const controls = document.createElement("div");
+  controls.className = "shelf-controls";
+  track.before(controls);
+  function move(direction) {
+    const step = track.children[1].offsetLeft - track.children[0].offsetLeft;
+    const index = Math.round(track.scrollLeft / step) + direction;
+    track.scrollTo({left: index * step, behavior: reducedMotion.matches ? "instant" : "smooth"});
+  }
+  const arrows = [-1, 1].map(direction => {
+    const button = element("button", direction < 0 ? "←" : "→", controls);
+    button.setAttribute("aria-label", heading.textContent + (direction < 0 ? " — card anterior" : " — próximo card"));
+    button.setAttribute("aria-controls", track.id);
+    button.onclick = () => move(direction);
+    return button;
+  });
+  function update() {
+    arrows[0].disabled = track.scrollLeft <= 1;
+    arrows[1].disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
+  }
+  track.addEventListener("keydown", event => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    move(event.key === "ArrowLeft" ? -1 : 1);
+  });
+  track.addEventListener("scroll", update, {passive:true});
+  new ResizeObserver(update).observe(track);
+  update();
+}
+["galeria", "carreiras"].forEach(id => setupShelf(byId(id)));
+
+const hero = document.querySelector(".hero");
+let framePending = false;
+function updateDepth() {
+  framePending = false;
+  const offset = Math.min(window.scrollY, hero.offsetHeight);
+  hero.style.setProperty("--depth", Math.min(100, offset * 0.19) + "px");
+  hero.style.setProperty("--float", Math.min(45, offset * 0.09) + "px");
+}
+function queueDepth() {
+  if (framePending || reducedMotion.matches || window.scrollY > hero.offsetTop + hero.offsetHeight) return;
+  framePending = true;
+  requestAnimationFrame(updateDepth);
+}
+window.addEventListener("scroll", queueDepth, {passive:true});
+reducedMotion.addEventListener("change", queueDepth);
+queueDepth();
