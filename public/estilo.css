@@ -91,3 +91,9 @@ section h2, #curso > h3, #titulo-trabalhos { font-size: 40px; }
 .abas-projetos button { background:var(--card); color:var(--ink); border:1px solid var(--line); }
 .abas-projetos button[aria-selected="true"] { background:var(--accent); color:var(--on-accent); }
 #projetos [role="tabpanel"][hidden] { display:none; }
+
+#jogo > button:not(.option) {
+  margin-block: 6px;
+  margin-inline-end: 12px;
+}
+#jogo > button[hidden] { display: none; }
