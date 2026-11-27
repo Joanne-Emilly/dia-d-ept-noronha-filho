@@ -86,3 +86,8 @@ body::before {
 @media (prefers-reduced-motion:reduce) { body::before { transform:none; } }
 
 section h2, #curso > h3, #titulo-trabalhos { font-size: 40px; }
+
+.abas-projetos { display:flex; flex-wrap:wrap; gap:8px; margin:18px 0; }
+.abas-projetos button { background:var(--card); color:var(--ink); border:1px solid var(--line); }
+.abas-projetos button[aria-selected="true"] { background:var(--accent); color:var(--on-accent); }
+#projetos [role="tabpanel"][hidden] { display:none; }

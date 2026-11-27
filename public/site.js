@@ -195,3 +195,30 @@ themeButton.onclick = () => {
 };
 systemTheme.addEventListener("change", applyTheme);
 applyTheme();
+
+const projectTabs = [...document.querySelectorAll(".abas-projetos [role=tab]")];
+function selectProjectTab(active) {
+  for (const tab of projectTabs) {
+    const selected = tab === active;
+    tab.setAttribute("aria-selected", String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+    byId(tab.getAttribute("aria-controls")).hidden = !selected;
+  }
+}
+projectTabs.forEach((tab, i) => {
+  tab.onclick = () => selectProjectTab(tab);
+  tab.onkeydown = event => {
+    const last = projectTabs.length - 1;
+    const next = {ArrowLeft:(i+last)%projectTabs.length, ArrowRight:(i+1)%projectTabs.length, Home:0, End:last}[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    selectProjectTab(projectTabs[next]);
+    projectTabs[next].focus();
+  };
+});
+function openLinkedProjectTab() {
+  const tab = projectTabs.find(item => "#" + item.getAttribute("aria-controls") === location.hash);
+  if (tab) { selectProjectTab(tab); byId(tab.getAttribute("aria-controls")).scrollIntoView(); }
+}
+openLinkedProjectTab();
+window.addEventListener("hashchange", openLinkedProjectTab);
