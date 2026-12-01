@@ -50,12 +50,95 @@ cards("galeria",[
  ["Sistema de agendamento dos espaços escolares","Como evitar duas reservas ao mesmo tempo? Crie uma agenda que verifica o laboratório antes de confirmar.","Banco de Dados e Modelagem de Dados · Lógica e Técnicas de Programação"],
  ["Painel de dados com Python","Qual atração recebeu mais votos? Transforme as respostas dos visitantes em um gráfico.","Pensamento Computacional · Metodologias Ágeis de Desenvolvimento"]
 ]);
-cards("carreiras",[
- ["Desenvolvimento web","Crie páginas que funcionam no celular, como o guia da feira feito em Mentoria Tech."],
- ["Suporte técnico","Investigue por que um computador perdeu o Wi-Fi usando o mapa de conexões praticado em Redes."],
- ["Testes de software","Tente reservar o mesmo laboratório para duas turmas no mesmo horário e confira se a agenda impede o conflito."],
- ["Apoio em atividades de dados","Organize respostas de uma pesquisa e confira os totais, como no painel de votos com Python."]
-]);
+const areasProfissionais = [
+  [
+    "Desenvolvimento de Software (Programação)",
+    [
+      [
+        "Desenvolvedor Front-end",
+        "Cria a parte visual e interativa de sites e aplicativos, como os botões, formulários e menus que você usa."
+      ],
+      [
+        "Desenvolvedor Back-end",
+        "Programa as regras do sistema, conecta bancos de dados e cuida do que acontece no servidor. Em uma agenda escolar, verifica se um horário está livre."
+      ],
+      [
+        "Desenvolvedor Full Stack",
+        "Trabalha tanto na interface quanto no servidor. Pode criar a tela de reservas e o código que salva cada agendamento."
+      ],
+      [
+        "Desenvolvedor Mobile",
+        "Cria aplicativos para celulares e tablets com Android ou iOS."
+      ],
+      [
+        "Desenvolvedor de Jogos (Game Dev)",
+        "Programa as regras, os movimentos e a física dos jogos. Define, por exemplo, o que acontece quando um personagem pula ou encontra um obstáculo."
+      ]
+    ]
+  ],
+  [
+    "Dados e Inteligência",
+    [
+      [
+        "Administrador de Banco de Dados (DBA)",
+        "Organiza e protege os dados, controla o acesso e mantém as consultas rápidas. Também prepara cópias de segurança para recuperar registros."
+      ],
+      [
+        "Analista de Dados / Business Intelligence (BI)",
+        "Transforma dados em gráficos e relatórios para orientar decisões. Na feira, poderia descobrir quais oficinas receberam mais visitantes."
+      ],
+      [
+        "Engenheiro de Inteligência Artificial / Machine Learning",
+        "Desenvolve e avalia modelos que aprendem padrões a partir de dados, por exemplo, para reconhecer objetos em imagens."
+      ]
+    ]
+  ],
+  [
+    "Infraestrutura, Qualidade e Segurança",
+    [
+      [
+        "Analista de QA (Quality Assurance / Testes)",
+        "Planeja e executa testes para encontrar falhas. Pode testar se o sistema impede duas turmas de reservar o mesmo laboratório no mesmo horário."
+      ],
+      [
+        "Engenheiro DevOps",
+        "Aproxima desenvolvimento e infraestrutura. Automatiza testes e publicações para que novas versões cheguem aos usuários com segurança."
+      ],
+      [
+        "Especialista em Segurança da Informação (Cybersecurity)",
+        "Protege sistemas, redes e dados. Controla permissões, monitora alertas e responde a incidentes para evitar invasões e vazamentos."
+      ]
+    ]
+  ],
+  [
+    "Gestão e Negócios",
+    [
+      [
+        "Analista de Sistemas",
+        "Conversa com quem vai usar o sistema, identifica necessidades e descreve as regras que vão orientar a equipe de desenvolvimento."
+      ],
+      [
+        "Product Owner (PO) / Gerente de Projetos",
+        "O Product Owner define prioridades a partir das necessidades dos usuários. O gerente de projetos acompanha prazos, recursos e riscos para coordenar a entrega."
+      ],
+      [
+        "UX/UI Designer",
+        "Investiga como as pessoas usam um produto, cria protótipos e desenha interfaces. Testa, por exemplo, se um aluno consegue encontrar e iniciar o quiz da feira."
+      ]
+    ]
+  ]
+];
+const carreiras = byId("carreiras");
+carreiras.previousElementSibling.textContent = "Carreiras Profissionais";
+for (const [area, profissoes] of areasProfissionais) {
+  const card = element("article", "", carreiras);
+  element("h3", area, card);
+  for (const [nome, descricao] of profissoes) {
+    const item = element("details", "", card);
+    element("summary", nome, item);
+    element("p", descricao, item);
+  }
+}
 const game = byId("jogo");
 let round, position, score;
 function start() {
