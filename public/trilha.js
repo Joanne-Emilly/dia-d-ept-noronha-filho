@@ -403,3 +403,27 @@ const curriculo = [
     }
   ]
 ];
+
+document.addEventListener("DOMContentLoaded", () => {
+  const menu = document.getElementById("etapas");
+  const container = document.getElementById("componentes");
+  const heading = container.previousElementSibling;
+  menu.previousElementSibling.textContent = "Escolha uma série e abra uma disciplina para explorar os conteúdos e as habilidades do ementário.";
+  function renderSubjects(year) {
+    heading.textContent = "Componentes da " + (year + 1) + "ª série";
+    container.replaceChildren();
+    for (const subject of curriculo[year]) {
+      const card = element("details", "", container);
+      element("summary", subject.nome + " · " + subject.horas + " h", card);
+      for (const [label, items] of [["Conteúdos", subject.temas], ["Competências e habilidades", subject.habilidades]]) {
+        element("h4", label, card);
+        const list = element("ul", "", card);
+        for (const item of items) element("li", item, list);
+      }
+    }
+  }
+  Array.from(menu.children).forEach((button, year) => button.addEventListener("click", () => renderSubjects(year)));
+  renderSubjects(0);
+  element("h3", "Projeto Integrador", container.parentElement);
+  element("p", "Que problema da sua escola você gostaria de resolver? No Projeto Integrador, a equipe pesquisa uma necessidade real, planeja uma solução, desenvolve um protótipo e apresenta os resultados. O percurso inclui trabalho de campo orientado e visitas técnicas. O estágio em empresa parceira depende dos critérios de seleção e da disponibilidade de vagas.", container.parentElement);
+});
