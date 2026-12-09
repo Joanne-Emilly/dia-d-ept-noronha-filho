@@ -43,13 +43,6 @@ function cards(id,rows) {
     lines.forEach(line => element("p",line,card));
   });
 }
-cards("galeria",[
- ["Jogo educativo","Como revisar sem decorar? Crie um jogo de pistas que explica cada resposta.","Lógica e Técnicas de Programação · Mentoria Tech"],
- ["Site da feira","Como encontrar os estandes? Monte um guia com mapa, horários e atrações.","Mentoria Tech · Redes de Computadores"],
- ["Catálogo digital da biblioteca","Como localizar um livro? Construa uma busca por título, autor ou assunto.","Banco de Dados e Modelagem de Dados · Mentoria Tech"],
- ["Sistema de agendamento dos espaços escolares","Como evitar duas reservas ao mesmo tempo? Crie uma agenda que verifica o laboratório antes de confirmar.","Banco de Dados e Modelagem de Dados · Lógica e Técnicas de Programação"],
- ["Painel de dados com Python","Qual atração recebeu mais votos? Transforme as respostas dos visitantes em um gráfico.","Pensamento Computacional · Metodologias Ágeis de Desenvolvimento"]
-]);
 const areasProfissionais = [
   [
     "Desenvolvimento de Software (Programação)",
@@ -239,7 +232,7 @@ function setupShelf(track) {
   new ResizeObserver(update).observe(track);
   update();
 }
-["galeria", "carreiras"].forEach(id => setupShelf(byId(id)));
+setupShelf(byId("carreiras"));
 
 const hero = document.querySelector(".hero");
 let framePending = false;
